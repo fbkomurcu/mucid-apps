@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferah – Telefon Bakım & Temizlik</title>
+<meta name="description" content="Ferah gereksiz dosyaları bulur, sen tek dokunuşla silersin. Sahte hızlandırma yok, ekrandaki her sayı gerçek ölçüm. Reklam yok, hesap açmak yok.">
+<meta name="theme-color" content="#14532D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ferah">
+<meta property="og:url" content="https://fbkomurcu.github.io/mucid-apps/ferah/">
+<meta property="og:title" content="Ferah – Telefon Bakım & Temizlik">
+<meta property="og:description" content="Telefonun yine mi doldu? Ferah gereksiz dosyaları bulur, sen tek dokunuşla silersin. Sahte hızlandırma yok, ekrandaki her sayı gerçek ölçüm.">
+<meta property="og:image" content="https://fbkomurcu.github.io/mucid-apps/ferah/ferah-ikon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="ferah-ikon.png">
+<link rel="apple-touch-icon" href="ferah-ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --zemin: #F4EFE6;
+    --yesil: #14532D;
+    --nane: #D7EBDD;
+    --yazi: #17231C;
+    --soluk: #4A5A50;
+    --kart: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--zemin);
+    color: var(--yazi);
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px 20px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .marka { display: flex; align-items: center; gap: 14px; }
+  .marka img { width: 60px; height: 60px; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(20, 83, 45, .22); }
+  .marka b { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+  .marka span { display: block; color: var(--soluk); font-size: .95rem; font-weight: 600; }
+
+  h1 {
+    margin: 36px 0 12px;
+    font-size: 2.25rem;
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--yesil);
+  }
+  .alt { margin: 0; font-size: 1.12rem; color: var(--yazi); }
+
+  .indir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 64px;
+    margin: 28px 0 10px;
+    padding: 16px 20px;
+    background: var(--yesil);
+    color: #FFFFFF;
+    border-radius: 18px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(20, 83, 45, .30);
+    transition: transform .08s ease, box-shadow .08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .indir:active { transform: scale(.98); box-shadow: 0 4px 12px rgba(20, 83, 45, .30); }
+  .indir:focus-visible { outline: 3px solid var(--yazi); outline-offset: 3px; }
+  .indir svg { flex: none; }
+  .not { margin: 0; text-align: center; color: var(--soluk); font-size: .9rem; font-weight: 600; }
+
+  h2 { margin: 44px 0 14px; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; }
+  .ozellikler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .ozellikler li {
+    background: var(--kart);
+    border-radius: 16px;
+    padding: 14px 14px 16px;
+    box-shadow: 0 1px 0 rgba(23, 35, 28, .06);
+  }
+  .ozellikler .simge {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: var(--nane);
+    color: var(--yesil);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .ozellikler b { display: block; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+  .ozellikler p { margin: 4px 0 0; font-size: .9rem; line-height: 1.4; color: var(--soluk); }
+
+  .son { margin-top: 40px; padding: 22px 18px 18px; background: var(--nane); border-radius: 22px; text-align: center; }
+  .son p { margin: 0; font-weight: 700; font-size: 1.1rem; }
+  .son .indir { margin: 16px 0 0; }
+
+  footer { margin-top: 36px; text-align: center; color: var(--soluk); font-size: .92rem; }
+  footer .rozet { color: var(--yesil); font-weight: 800; font-size: 1rem; margin: 0 0 12px; }
+  footer p { margin: 6px 0; }
+  footer a { color: var(--yesil); font-weight: 700; }
+
+  @media (min-width: 560px) {
+    main { padding-top: 48px; }
+    h1 { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="marka">
+    <img src="ferah-ikon.png" alt="" width="60" height="60">
+    <div>
+      <b>Ferah</b>
+      <span>Telefon bakım &amp; temizlik</span>
+    </div>
+  </header>
+
+  <h1>Telefonun yine mi doldu?</h1>
+  <p class="alt">Ferah gereksiz dosyaları bulur, sen tek dokunuşla silersin. Sahte hızlandırma yok, ekrandaki her sayı gerçek ölçüm.</p>
+
+  <a class="indir" href="https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dreels%26utm_campaign%3Dreels1">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .6.7 1 1.2.7l14.6-8.8a.8.8 0 0 0 0-1.4L6.2 2.5c-.5-.3-1.2.1-1.2.7Z"/></svg>
+    Google Play'den ücretsiz indir
+  </a>
+  <p class="not">Android · Reklam yok · Hesap açmak yok</p>
+
+  <h2>Neler yapar?</h2>
+  <ul class="ozellikler">
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
+      <b>Akıllı galeri</b>
+      <p>Kopya, benzer, bulanık fotoğraflar ve ekran görüntüleri</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
+      <b>WhatsApp temizliği</b>
+      <p>Biriken görsel, video, ses ve belgeler</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z"/></svg></div>
+      <b>Depolama analizi</b>
+      <p>Yerin neye gittiğini net olarak gör</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <b>Uygulamalar</b>
+      <p>Kullanmadıkların ve sessizce büyüyenler</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div>
+      <b>Sıkıştır</b>
+      <p>Fotoğraf ve videoları küçült, yer aç</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="m11 9-2.5 3h3L9 15"/></svg></div>
+      <b>Isı ve pil</b>
+      <p>Şarj kablosu testi dahil</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="m9.5 12 2 2 3.5-4"/></svg></div>
+      <b>Telefon ekspertizi</b>
+      <p>Donanım testi ve paylaşılabilir rapor</p>
+    </li>
+    <li>
+      <div class="simge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <b>Otomatik bakım</b>
+      <p>Her gün ya da haftada bir, kendiliğinden</p>
+    </li>
+  </ul>
+
+  <section class="son">
+    <p>Telefonuna biraz nefes aldır.</p>
+    <a class="indir" href="https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dreels%26utm_campaign%3Dreels1">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .6.7 1 1.2.7l14.6-8.8a.8.8 0 0 0 0-1.4L6.2 2.5c-.5-.3-1.2.1-1.2.7Z"/></svg>
+      Google Play'den ücretsiz indir
+    </a>
+  </section>
+
+  <footer>
+    <p class="rozet">Reklam yok · Hesap açmak yok</p>
+    <p><a href="./gizlilik.html">Gizlilik politikası</a></p>
+    <p>Mücid tarafından geliştirildi</p>
+    <p>İletişim: <a href="mailto:mucid.apps@gmail.com">mucid.apps@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
