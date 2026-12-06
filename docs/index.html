@@ -120,8 +120,25 @@ document.addEventListener('click', function (e) {
     window.removeEventListener('blur', kontrol);
     if (!ayrildi && !document.hidden) window.location.href = web;
   }, 1000);
-  window.location.href = 'market://details?id=' + a.getAttribute('data-paket') + '&referrer=utm_source%3Dmucid_site';
+  var ref = a.href.match(/[?&]referrer=([^&#]*)/);
+  window.location.href = 'market://details?id=' + a.getAttribute('data-paket') + (ref ? '&referrer=' + ref[1] : '');
 });
+</script>
+<script>
+  // Sayfa URL'sinde utm_* varsa Play bağlantılarının referrer'ını onlarla değiştir; yoksa linkteki varsayılan kalır.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var parca = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = q.get(k);
+      if (v) parca.push(k + '=' + encodeURIComponent(v));
+    });
+    if (!parca.length) return;
+    var referrer = encodeURIComponent(parca.join('&'));
+    document.querySelectorAll('a.indir').forEach(function (a) {
+      a.href = a.href.replace(/([?&]referrer=)[^&#]*/, '$1' + referrer);
+    });
+  })();
 </script>
 </body>
 </html>

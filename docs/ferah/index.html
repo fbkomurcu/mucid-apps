@@ -133,7 +133,7 @@
   <h1>Telefonun yine mi doldu?</h1>
   <p class="alt">Ferah gereksiz dosyaları bulur, sen tek dokunuşla silersin. Sahte hızlandırma yok, ekrandaki her sayı gerçek ölçüm.</p>
 
-  <a class="indir" href="https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dreels%26utm_campaign%3Dreels1">
+  <a class="indir" href="https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&amp;referrer=utm_source%3Dferah_site">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .6.7 1 1.2.7l14.6-8.8a.8.8 0 0 0 0-1.4L6.2 2.5c-.5-.3-1.2.1-1.2.7Z"/></svg>
     Google Play'den ücretsiz indir
   </a>
@@ -185,7 +185,7 @@
 
   <section class="son">
     <p>Telefonuna biraz nefes aldır.</p>
-    <a class="indir" href="https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dreels%26utm_campaign%3Dreels1">
+    <a class="indir" href="https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&amp;referrer=utm_source%3Dferah_site">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .6.7 1 1.2.7l14.6-8.8a.8.8 0 0 0 0-1.4L6.2 2.5c-.5-.3-1.2.1-1.2.7Z"/></svg>
       Google Play'den ücretsiz indir
     </a>
@@ -199,7 +199,7 @@
   </footer>
 </main>
 <script>
-  // Sayfa URL'sinde utm_* varsa Play bağlantılarının referrer'ını onlarla değiştir.
+  // Sayfa URL'sinde utm_* varsa Play bağlantılarının referrer'ını onlarla değiştir; yoksa linkteki varsayılan kalır.
   (function () {
     var q = new URLSearchParams(location.search);
     var parca = [];
@@ -210,7 +210,7 @@
     if (!parca.length) return;
     var referrer = encodeURIComponent(parca.join('&'));
     document.querySelectorAll('a.indir').forEach(function (a) {
-      a.href = 'https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&referrer=' + referrer;
+      a.href = a.href.replace(/([?&]referrer=)[^&#]*/, '$1' + referrer);
     });
   })();
 </script>
