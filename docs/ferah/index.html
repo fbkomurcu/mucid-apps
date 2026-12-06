@@ -198,5 +198,21 @@
     <p>İletişim: <a href="mailto:mucid.apps@gmail.com">mucid.apps@gmail.com</a></p>
   </footer>
 </main>
+<script>
+  // Sayfa URL'sinde utm_* varsa Play bağlantılarının referrer'ını onlarla değiştir.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var parca = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = q.get(k);
+      if (v) parca.push(k + '=' + encodeURIComponent(v));
+    });
+    if (!parca.length) return;
+    var referrer = encodeURIComponent(parca.join('&'));
+    document.querySelectorAll('a.indir').forEach(function (a) {
+      a.href = 'https://play.google.com/store/apps/details?id=tr.com.mucid.ferah&referrer=' + referrer;
+    });
+  })();
+</script>
 </body>
 </html>
