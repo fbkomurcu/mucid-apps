@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ferah Kalkan: site izni</title>
+<!--
+  Ferah Kalkan izin sayfası (kontrolcüye giden "İzin ver" linki buraya gelir: izin.html#a=<anahtar>).
+  Anahtar adresin # kısmındadır: GitHub'a gönderilmez. Sayfa Apps Script sunucusuna çerezsiz, düz metin gövdeli
+  POST istekleri gönderir (CORS ön kontrolü gerekmez, tarayıcıdaki Google hesapları devreye girmez):
+    {"islem": "izin_bilgi", "anahtar": ...}            → {"ok": true, "alan": ..., "istek": ...}
+    {"islem": "izin_karari", "anahtar": ..., "ver": b} → {"ok": true, "tamam": b, "metin": ...}
+  Sunucu adresi değişirse aşağıdaki SUNUCU satırı güncellenir.
+-->
+<style>
+  body { margin: 0; background: #FBF8F1; font-family: Arial, Helvetica, sans-serif; color: #1d2b22; }
+  .k { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+  .b { background: #1F5A3A; color: #fff; padding: 16px 20px; border-radius: 14px 14px 0 0; font-size: 20px; font-weight: bold; }
+  .i { background: #fff; border: 1px solid #e6e0d2; border-top: 0; border-radius: 0 0 14px 14px; padding: 20px; }
+  p { font-size: 16px; line-height: 1.5; }
+  .a { font-size: 20px; font-weight: bold; word-break: break-all; }
+  button { font-size: 17px; padding: 14px 20px; border-radius: 28px; border: 0; margin: 6px 8px 6px 0; cursor: pointer; }
+  .e { background: #1F5A3A; color: #fff; }
+  .h { background: #e9e4d8; color: #1d2b22; }
+  button:disabled { opacity: .5; cursor: default; }
+  .n { font-size: 12px; color: #7a857d; }
+  .gizli { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #14201a; color: #e8efe9; }
+    .i { background: #1d2b24; border-color: #2c3d33; }
+    .h { background: #2c3d33; color: #e8efe9; }
+    .n { color: #9aa79f; }
+  }
+</style>
+</head>
+<body>
+<div class="k">
+  <div class="b">Ferah Kalkan</div>
+  <div class="i">
+    <h2 id="baslik">Site izni isteği</h2>
+    <p id="durum">Yükleniyor…</p>
+    <div id="istek" class="gizli">
+      <p>Ferah Kalkan’ı kullanan kişi şu sitenin açılmasını istiyor:</p>
+      <p class="a" id="alan"></p>
+      <p>Siteyi tanımıyorsanız ya da bahis veya yetişkin içerik olabileceğini düşünüyorsanız izin vermeyin.</p>
+      <div id="dugmeler">
+        <button class="e" id="ver" type="button">İzin ver</button>
+        <button class="h" id="reddet" type="button">Reddet</button>
+      </div>
+      <p id="mesaj"></p>
+      <p class="n" id="zaman"></p>
+    </div>
+    <div id="tekrar" class="gizli"><button class="h" id="tekrarDugme" type="button">Tekrar dene</button></div>
+  </div>
+  <p class="n">Ferah Kalkan bir Mücid uygulamasıdır.</p>
+</div>
+<script>
+(function () {
+  var SUNUCU = 'https://script.google.com/macros/s/AKfycbzgvevz16vutjhvVoyqwu2wbK1lGh1zcINHYgVehgXOZMhU1rZ_Vljs67EYXPxGbqLVIQ/exec';
+
+  function $(id) { return document.getElementById(id); }
+  function goster(id, acik) { $(id).className = acik ? '' : 'gizli'; }
+
+  function anahtarAl() {
+    var p = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var a = p.get('a') || new URLSearchParams(location.search).get('a') || '';
+    return /^[0-9a-f]{64}$/.test(a) ? a : '';
+  }
+
+  // Düz metin gövde (text/plain): CORS ön kontrolü olmaz. Çerez gönderilmez: tarayıcıdaki Google hesaplarından
+  // bağımsız çalışır. Apps Script cevabı script.googleusercontent.com'a yönlendirir; fetch bunu kendisi izler.
+  function istek(govde) {
+    return fetch(SUNUCU, { method: 'POST', body: JSON.stringify(govde), credentials: 'omit', redirect: 'follow', cache: 'no-store' })
+      .then(function (c) { if (!c.ok) throw new Error('HTTP ' + c.status); return c.json(); });
+  }
+
+  var anahtar = anahtarAl();
+
+  function yukle() {
+    goster('tekrar', false);
+    $('durum').textContent = 'Yükleniyor…';
+    goster('durum', true);
+    if (!anahtar) {
+      $('baslik').textContent = 'Bağlantı geçersiz';
+      $('durum').textContent = 'Bu bağlantı eksik ya da bozuk. Maildeki “İzin ver” düğmesini yeniden açmayı deneyin.';
+      return;
+    }
+    istek({ islem: 'izin_bilgi', anahtar: anahtar }).then(function (c) {
+      if (!c.ok) {
+        $('baslik').textContent = 'Bağlantı geçersiz';
+        $('durum').textContent = 'Bu bağlantı geçersiz ya da daha önce kullanıldı. Her izin bağlantısı yalnızca bir kez kullanılabilir.';
+        return;
+      }
+      goster('durum', false);
+      $('alan').textContent = c.alan;
+      $('zaman').textContent = 'İstek zamanı: ' + c.istek + '. Bu bağlantı yalnızca bir kez kullanılabilir.';
+      goster('istek', true);
+    }).catch(function () {
+      $('durum').textContent = 'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.';
+      goster('tekrar', true);
+    });
+  }
+
+  function karar(ver) {
+    $('ver').disabled = true;
+    $('reddet').disabled = true;
+    $('mesaj').textContent = 'Kaydediliyor…';
+    istek({ islem: 'izin_karari', anahtar: anahtar, ver: ver }).then(function (c) {
+      if (!c.ok) throw new Error(c.hata || 'sunucu');
+      goster('dugmeler', false);
+      $('mesaj').textContent = c.metin;
+    }).catch(function () {
+      $('ver').disabled = false;
+      $('reddet').disabled = false;
+      $('mesaj').textContent = 'Bir sorun oldu. Tekrar deneyin.';
+    });
+  }
+
+  $('ver').addEventListener('click', function () { karar(true); });
+  $('reddet').addEventListener('click', function () { karar(false); });
+  $('tekrarDugme').addEventListener('click', yukle);
+  yukle();
+})();
+</script>
+</body>
+</html>
