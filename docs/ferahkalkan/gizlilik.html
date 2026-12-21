@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferah Kalkan · Gizlilik Politikası</title>
+<style>
+  body { margin: 0; background: #FFFFFF; color: #1F2937; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  header img { width: 44px; height: 44px; border-radius: 10px; }
+  h1 { font-size: 1.6rem; margin: 0; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #E5E7EB; }
+  th { background: #F3F7F4; }
+  a { color: #1F5A3A; }
+  .muted { color: #57606A; font-size: 0.95rem; }
+  hr { border: 0; border-top: 1px solid #E5E7EB; margin: 48px 0; }
+  footer { margin-top: 48px; text-align: center; }
+  footer img { width: 120px; height: auto; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="../ikon/ferahkalkan.png" alt="">
+  <h1>Ferah Kalkan · Gizlilik Politikası</h1>
+</header>
+<p class="muted">Ferah: Bahis &amp; +18 Engelleyici · Son güncelleme: 21 Aralık 2026 · Geliştirici: Mücid</p>
+
+<h2>Kısaca</h2>
+<p>Ferah Kalkan; bahis, kumar ve yetişkin (+18) içerikli siteleri ve uygulamaları engeller. Kurulumda seçtiğiniz bir <strong>kontrolcü</strong> (eşiniz, bir yakınınız, danışmanınız ya da kendiniz), korumanın kapatılmaya çalışıldığını e-postayla öğrenir.</p>
+<p>Engelleme <strong>telefonunuzun içinde</strong> yapılır. <strong>Ziyaret ettiğiniz siteler, sayfa içerikleri ve gezinme geçmişiniz hiçbir zaman gönderilmez.</strong> Kontrolcüye mail gönderebilmek için yalnızca aşağıda sayılan sınırlı bilgiler sunucumuza gider. Uygulamada reklam, analiz aracı ya da çökme raporlama servisi yoktur. Hesap açmanız gerekmez.</p>
+
+<h2>Telefonunuzda kalan bilgiler</h2>
+<table>
+  <tr><th>Bilgi / erişim</th><th>Nasıl kullanılır</th></tr>
+  <tr><td>Alan adı (DNS) sorguları: yerel VPN</td><td>Ferah Kalkan, telefonda yerel bir VPN bağlantısı kurar. Bu bağlantıdan <strong>yalnızca alan adı sorguları</strong> geçer. Sorgular telefondaki engel listesiyle karşılaştırılır. Engelli olmayan sorgular doğrudan bir DNS sunucusuna (Cloudflare 1.1.1.1, yedek olarak Google 8.8.8.8) iletilir. Filtreyi atlatmaya yarayan şifreli DNS sunucularına giden bağlantılar engellenir. Diğer internet trafiğiniz VPN'den geçmez ve hiçbir sunucuya yönlendirilmez. Sorgular kaydedilmez ve bize gönderilmez.</td></tr>
+  <tr><td>Ekran içeriği: Erişilebilirlik hizmeti</td><td>Engelli uygulamaları ve tarayıcı adres çubuğundaki engelli alan adlarını tanımak, sayfadaki görünür metne bakarak bahis içeriğini tanımak ve kaldırma ile koruma ayarlarını kontrolcü şifresiyle korumak için kullanılır. Okunan içerik telefonda işlenir. Bu içerik saklanmaz ve gönderilmez. Sayfa metniyle bahis sitesi olduğu anlaşılan alan adları, tekrar engellenmek üzere yalnızca telefonda saklanır.</td></tr>
+  <tr><td>Cihaz yöneticisi</td><td>Hiçbir yönetici yetkisi kullanılmaz. Yalnızca uygulamanın şifre girilmeden kaldırılmasını zorlaştırmak için etkinleştirilir.</td></tr>
+  <tr><td>Kontrolcü şifresi</td><td>Telefonda yalnızca geri çevrilemeyen bir özet olarak saklanır. Şifrenin kendisi hiçbir yere gönderilmez.</td></tr>
+  <tr><td>Sayaçlar ve ayarlar</td><td>Kaç gündür giriş denemesi olmadığı, haftalık engelleme sayıları ve ayarlarınız uygulamanın kendi alanında tutulur. Uygulama kaldırılınca silinir.</td></tr>
+</table>
+
+<h2>Sunucuya gönderilen bilgiler</h2>
+<p>Kontrolcüye mail gönderebilmek için uygulama, Mücid'in Google hesabında çalışan bir sunucuya (Google Apps Script ve Google E-Tablolar) şu bilgileri şifreli bağlantıyla (HTTPS) gönderir:</p>
+<table>
+  <tr><th>Bilgi</th><th>Neden</th></tr>
+  <tr><td>Kontrolcünün e-posta adresi</td><td>Doğrulama kodlarını, uyarıları ve haftalık özeti göndermek için.</td></tr>
+  <tr><td>Cihaz kimliği ve gizli anahtar</td><td>İsteklerin sizin telefonunuzdan geldiğini doğrulamak için. Cihaz kimliği, kurulumda üretilen rastgele bir sayıdır. Telefonun seri numarası ya da reklam kimliği değildir. Gizli anahtar sunucuda yalnızca özet olarak durur.</td></tr>
+  <tr><td>Telefon modeli (ör. “Galaxy A56”) ve uygulama sürümü</td><td>Kontrolcünün birden fazla telefonu ayırt edebilmesi için maillerde gösterilir. Telefona verdiğiniz ad (ör. “Ahmet'in telefonu”) gönderilmez.</td></tr>
+  <tr><td>Koruma durumu (“buradayım” sinyali)</td><td>Yaklaşık 6 saatte bir şunlar gider: VPN, erişilebilirlik, cihaz yöneticisi ve Özel DNS açık mı, engel listesinin sürümü ve sinyalin zamanı. Telefon 12 saat sinyal göndermezse kontrolcü bilgilendirilir.</td></tr>
+  <tr><td>Koruma olayları</td><td>Olayın türü ve zamanı gider. Örnek olaylar: kaldırma ya da koruma ayarlarını açma denemesi, korumanın kesintiye uğraması, şifrenin 3 kez yanlış girilmesi. Engelli bir VPN, proxy ya da klon uygulaması açılmaya çalışılırsa o uygulamanın paket adı da gider.</td></tr>
+  <tr><td>Haftalık sayılar</td><td>Kategori başına engellenen deneme sayısı (ör. “yasa dışı bahis: 3”) ve açılmaya çalışılan lisanslı bahis uygulamalarının adları (ör. “Nesine: 2”). Site adresleri gönderilmez.</td></tr>
+  <tr><td>Site izni istekleri</td><td>Engel ekranında “Yanlışlıkla engellendiğini düşünüyorum” derseniz, yalnızca <strong>o tek alan adı</strong> kontrolcünüze sorulmak üzere gönderilir. Kontrolcünün kararı da kaydedilir.</td></tr>
+  <tr><td>Doğrulama kodları</td><td>Kodlar yalnızca özet olarak saklanır ve kısa süre sonra silinir.</td></tr>
+</table>
+<p>Mailler, aynı Google hesabından Gmail ile gönderilir. Bu bilgiler satılmaz, reklam için kullanılmaz ve kontrolcü dışında kimseyle paylaşılmaz. Google, bu hizmetleri bizim adımıza sağlayan altyapı sağlayıcısıdır ve verileri <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>'na göre işler.</p>
+
+<h2>Saklama süreleri</h2>
+<ul>
+  <li>Koruma olayları 120 gün sonra silinir.</li>
+  <li>Doğrulama kodları en geç 8 gün içinde silinir.</li>
+  <li>Bir telefon 180 gün boyunca hiç sinyal göndermezse (ör. uygulama kaldırıldıysa), o telefona ait <strong>bütün kayıtlar</strong> silinir. Buna kontrolcü adresi, izinler ve sayılar dahildir.</li>
+  <li>Daha erken silinmesini isterseniz <a href="mailto:mucid.apps@gmail.com">mucid.apps@gmail.com</a> adresine yazın. Telefonunuzu tanıyabilmemiz için kontrolcü adresini belirtin.</li>
+</ul>
+
+<h2>Engel listesi güncellemesi</h2>
+<p>Uygulama günde bir kez <code>fbkomurcu.github.io/mucid-apps/ferahkalkan/liste.json</code> dosyasını indirir. Bu istekle hiçbir kişisel bilgi ya da cihaz kimliği gönderilmez. Her telefon aynı dosyayı indirir.</p>
+
+<h2>Kontrolcü</h2>
+<p>Kontrolcü olarak bir başkasının e-posta adresini yazarsanız, o kişinin bunu bildiğinden ve kabul ettiğinden emin olun. Kontrolcü adresi kodla doğrulanmadan hiçbir uyarı gönderilmez. Kontrolcü, mail almak istemezse ya da kayıtlarının silinmesini isterse yukarıdaki adrese yazabilir.</p>
+
+<h2>Haklarınız</h2>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, hakkınızda tutulan bilgileri öğrenmek, düzeltilmesini ya da silinmesini istemek için <a href="mailto:mucid.apps@gmail.com">mucid.apps@gmail.com</a> adresine yazabilirsiniz.</p>
+
+<h2>Çocuklar</h2>
+<p>Ferah Kalkan yetişkinler için tasarlanmıştır. Çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.</p>
+
+<h2>Değişiklikler ve iletişim</h2>
+<p>Bu politika değişirse bu sayfa güncellenir ve tarih yenilenir. Sorularınız için: <a href="mailto:mucid.apps@gmail.com">mucid.apps@gmail.com</a></p>
+
+<hr>
+
+<h1 style="font-size:1.4rem">Ferah Kalkan · Privacy Policy</h1>
+<p class="muted">Ferah: Bahis &amp; +18 Engelleyici · Last updated: 21 December 2026 · Developer: Mücid</p>
+<p>Ferah Kalkan blocks gambling, betting and adult (18+) websites and apps. During setup, you choose a <strong>controller</strong> (a partner, relative, counsellor or yourself), who is notified by e-mail if someone tries to turn off the protection.</p>
+<p>Blocking happens <strong>on the device</strong>. <strong>The websites you visit, page contents and browsing history are never sent anywhere.</strong></p>
+<ul>
+  <li><strong>Local VPN:</strong> only domain-name (DNS) queries pass through it. They are checked against the on-device block list. Allowed queries go directly to a DNS resolver (Cloudflare 1.1.1.1, fallback Google 8.8.8.8). Connections to encrypted-DNS resolvers that could bypass the filter are blocked. No other traffic is routed, and queries are not logged.</li>
+  <li><strong>Accessibility service:</strong> it recognises blocked apps, blocked domains in browser address bars and gambling content in visible page text. It also protects uninstall and protection settings with the controller's password. Screen content is processed on the device and is neither stored nor sent.</li>
+  <li><strong>Device administrator:</strong> it uses no admin policies; it only makes uninstalling without the password harder.</li>
+</ul>
+<p>To send e-mails to the controller, the app sends the following to a server run in Mücid's Google account (Google Apps Script and Google Sheets) over HTTPS:</p>
+<ul>
+  <li>the controller's e-mail address;</li>
+  <li>a random app-specific device ID and secret token, stored only as a hash on the server;</li>
+  <li>the phone model (e.g. "Galaxy A56", not the name you gave your phone) and the app version;</li>
+  <li>about every 6 hours, a heartbeat with the on/off state of the protection layers and the list version;</li>
+  <li>protection events (type and time), plus the package name of a blocked VPN, proxy or cloning app that was opened;</li>
+  <li>weekly counts per category, and the names of licensed betting apps someone tried to open;</li>
+  <li>a single domain name, only when you ask the controller to unblock it.</li>
+</ul>
+<p>E-mails are sent with Gmail from the same account. Data is not sold, not used for advertising and not shared with anyone except the controller. Google acts as our infrastructure provider under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p><strong>Retention:</strong> events are deleted after 120 days and verification codes within 8 days. If a phone sends no heartbeat for 180 days, all of its records, including the controller address, are deleted. You can ask for earlier deletion or access at <a href="mailto:mucid.apps@gmail.com">mucid.apps@gmail.com</a>.</p>
+<p>The block list is updated daily by downloading a public file (fbkomurcu.github.io/mucid-apps/ferahkalkan/liste.json); nothing about you or your phone is sent with that request. The app contains no ads, analytics or crash reporting, and is not directed at children.</p>
+
+<footer><img src="../mucid_logo.png" alt="Mücid"></footer>
+</main>
+</body>
+</html>
